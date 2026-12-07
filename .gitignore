@@ -1,0 +1,20 @@
+# Google Colab system files
+.config/
+sample_data/
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Duplicate dataset copies in project root
+/student_performance_combined (1).csv
+/student_performance_combined (2).csv
+
+# Duplicate notebook in project root
+/student_performance_analysis.ipynb
+
+# Duplicate raw dataset in project root
+/student_performance_combined.csv
