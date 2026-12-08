@@ -1,84 +1,183 @@
-# Student Performance Analytics
 
-## Project Overview
+# Student Performance Analytics Capstone
 
-Student Performance Analytics is an end-to-end educational data analytics project that investigates academic performance, attendance, study habits and student outcomes.
+## 1. Project Overview
 
-The project demonstrates how raw data can be assessed, cleaned, analysed and transformed into useful insights through Python, SQL, statistical analysis and interactive visualisation.
+This project analyses student academic performance to identify patterns associated with learning outcomes and provide evidence that school administrators can use to support better academic performance.
 
-**Important:** The dataset used in this project is synthetic and was generated for educational and analytical demonstration purposes. It does not represent verified records from actual schools or students.
+The project uses a synthetic school performance dataset containing 12,280 original records and 36 columns. After data cleaning and validation, the analytical dataset contains 12,000 academic records.
 
-## Business Question
+## 2. Stakeholder and Business Problem
+
+**Primary stakeholder:** School administrators and academic performance coordinators.
+
+**Decision context:** School administrators need to understand which academic and attendance patterns are associated with student performance so they can decide where to focus academic support, monitor performance across school terms, and identify areas that may need further investigation.
+
+**Main business question:**
 
 What patterns and factors are associated with student academic performance, and how can schools use these insights to support better learning outcomes?
 
-## Project Objectives
+## 3. Project Objectives
 
-- Assess and improve the quality of the original dataset.
-- Develop a reusable data-cleaning function.
-- Store structured data in an SQLite database.
-- Perform exploratory data analysis.
-- Analyse performance using SQL.
+- Audit the dataset across key data-quality dimensions.
+- Clean and validate inconsistent, missing, duplicated and invalid records.
+- Document cleaning decisions and create a reusable Python cleaning function.
+- Store and analyse data using SQLite and SQL.
+- Perform exploratory data analysis and student performance segmentation.
 - Calculate key performance indicators.
-- Conduct statistical testing.
+- Apply statistical testing to examine differences in academic performance.
 - Build an interactive dashboard.
-- Produce stakeholder reporting and recommendations.
+- Communicate findings and recommendations to stakeholders.
 
-## Dataset
+## 4. Success Criteria
 
-The original dataset contains 12,280 records and 36 columns.
+The project aims to:
 
-After cleaning, the analytical dataset contains 12,000 academic records and 4,059 unique student identifiers.
+- Produce a cleaned dataset with no duplicate academic record IDs.
+- Document data-quality issues and cleaning decisions.
+- Calculate clearly defined academic performance KPIs.
+- Identify performance patterns across terms, gender, school types and regions.
+- Use statistical testing to assess whether observed group differences are statistically significant.
+- Provide an accessible dashboard and stakeholder-friendly reports.
 
-See `data/README.md` for dataset documentation.
-
-## Tools and Technologies
+## 5. Tools and Technologies
 
 - Python
-- Pandas and NumPy
+- pandas and NumPy
 - Matplotlib and Seaborn
 - SQLite and SQL
 - SciPy
-- Google Colab
-- Google Sheets
+- Jupyter Notebook / Google Colab
 - Looker Studio
-- Microsoft Excel
+- Excel
+- Git and GitHub
 
-## Key Findings
+## 6. Dataset and Cleaning
 
-- Average academic performance: 65.66 points.
-- Pass rate: 95.50%.
-- Distinction rate: 12.81%.
-- Average attendance: 89.94%.
-- Average weekly study hours: 9.85.
-- Attendance had a moderate positive relationship with academic performance.
-- Average performance increased across the three academic terms.
-- The gender performance difference was not statistically significant.
+The dataset is synthetic and was used for educational and analytical purposes. It does not represent actual identifiable students or schools.
 
-## Interactive Dashboard
+| Description | Result |
+|---|---:|
+| Original records | 12,280 |
+| Original columns | 36 |
+| Cleaned academic records | 12,000 |
+| Cleaned columns | 46 |
+| Unique students after cleaning | 4,059 |
+| Duplicate record IDs after cleaning | 0 |
 
-[View the Student Performance Analytics Dashboard](https://datastudio.google.com/reporting/7a0368d5-94e7-43c7-8773-09c9b755cfb3)
+The cleaning process addressed duplicate records, missing values, inconsistent formats, invalid values, date inconsistencies and categorical standardisation.
 
-## Project Structure
+The original data was retained separately from the cleaned analytical data.
 
-- `data/` – Original dataset and dataset documentation.
-- `notebooks/` – Main analysis notebook.
-- `src/` – Reusable data-cleaning function.
-- `sql/` – SQL analysis queries.
-- `reports/` – KPI scorecard, dashboard data, Excel summary, executive summary and presentation outline.
+## 7. Key Findings
 
-## Reproducibility
+| Indicator | Result |
+|---|---:|
+| Average academic performance | 65.66 |
+| Pass rate | 95.50% |
+| Distinction rate | 12.81% |
+| Average attendance | 89.94% |
+| Average weekly study hours | 9.85 |
 
-The project uses a documented cleaning function and SQL queries to support repeatable analysis.
+Additional findings:
 
-The original dataset is preserved separately from the cleaned analytical data.
+- Attendance had a moderate positive correlation with academic performance (r = 0.475).
+- Weekly study hours had a weak positive correlation with academic performance (r = 0.251).
+- Sleep hours had a negligible correlation with academic performance (r = -0.013).
+- Average performance increased across the three terms.
+- The difference in average performance between female and male students was not statistically significant (p = 0.358).
 
-## Limitations
+These findings describe associations in the synthetic dataset and should not be interpreted as proof of causation.
 
-The dataset is synthetic. Findings demonstrate analytical methods and should not be interpreted as evidence about actual students or schools. Correlations indicate associations rather than causation.
+## 8. Recommendations
 
-## Author
+1. **Monitor attendance:** Investigate attendance patterns and consider support for students with lower attendance, since attendance showed a moderate positive association with performance.
+2. **Track performance by term:** Review term-level results to identify students or groups whose performance declines.
+3. **Use targeted academic support:** Investigate students with lower academic averages and provide appropriate learning support.
+4. **Avoid unsupported gender-based interventions:** The statistical test did not identify a significant difference in average performance between female and male students.
+5. **Continue monitoring:** Use regular performance reporting to assess whether interventions are associated with improved outcomes.
 
-Caleb Leshao
+## 9. Interactive Dashboard
 
-Educational Data Analytics Capstone Project
+The dashboard provides five KPI scorecards:
+
+- Average academic performance
+- Pass rate
+- Distinction rate
+- Average attendance
+- Average weekly study hours
+
+It also includes four performance breakdowns:
+
+- Performance by term
+- Performance by gender
+- Performance by school type
+- Performance by region
+
+Users can explore the results using Term and Region filters.
+
+**[Open the Student Performance Dashboard](https://datastudio.google.com/reporting/7a0368d5-94e7-43c7-8773-09c9b755cfb3)**
+
+## 10. Repository Structure
+
+```text
+plp-capstone-data-analytics-caleb-leshao/
+│
+├── data/
+│   ├── README.md
+│   └── student_performance_combined.csv
+│
+├── notebooks/
+│   ├── 01_cleaning.ipynb
+│   ├── 02_eda.ipynb
+│   └── 03_analysis.ipynb
+│
+├── reports/
+│   ├── executive_summary.md
+│   ├── slides.pdf
+│   ├── student_performance_stakeholder_summary.xlsx
+│   ├── kpi_scorecard.csv
+│   └── dashboard data files
+│
+├── sql/
+│   └── queries.sql
+│
+├── src/
+│   └── cleaning.py
+│
+├── requirements.txt
+├── student_performance.db
+└── README.md
+```
+
+## 11. How to Run the Project
+
+1. Clone this repository.
+2. Install the required libraries:
+
+```bash
+pip install -r requirements.txt
+```
+
+3. Open Google Colab or Jupyter Notebook.
+4. Run the notebooks in the following order:
+
+   - `notebooks/01_cleaning.ipynb`
+   - `notebooks/02_eda.ipynb`
+   - `notebooks/03_analysis.ipynb`
+
+5. Review the SQL queries in `sql/queries.sql`.
+6. Explore the reports and interactive dashboard.
+
+## 12. Limitations
+
+- The dataset is synthetic and may not reflect real-world school conditions.
+- Correlation does not establish causation.
+- Some unusual values were retained or flagged where there was insufficient evidence to justify changing them.
+- Findings should be validated using real school data before making actual education policy or resource-allocation decisions.
+
+## 13. Author
+
+**Caleb Leshao**
+
+GitHub: [leshaoleecaleb](https://github.com/leshaoleecaleb)
